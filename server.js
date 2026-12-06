@@ -8,8 +8,8 @@ const db = new Database("zeno.db");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(__dirname));
 
+// SESSION CONFIGURATION
 app.use(session({
     secret: process.env.SESSION_SECRET || "zeno-development-secret",
     resave: false,
@@ -17,7 +17,7 @@ app.use(session({
     cookie: {
         httpOnly: true,
         sameSite: "lax",
-        secure: false
+        secure: process.env.NODE_ENV === "production"
     }
 }));
 
@@ -49,6 +49,15 @@ const insertProduct = db.prepare(`
 insertProduct.run("Stylish T-Shirt", 499);
 insertProduct.run("Classic Watch", 999);
 insertProduct.run("Casual Shoes", 1499);
+insertProduct.run("Wireless Earbuds", 1499);
+insertProduct.run("Smart Travel Tumbler", 999);
+insertProduct.run("LED Desk Lamp", 899);
+insertProduct.run("Perfume Gift Set", 1299);
+insertProduct.run("Bluetooth Speaker", 1799);
+
+db.prepare(
+    "UPDATE products SET price = ? WHERE name = ?"
+).run(999, "Smart Travel Tumbler");
 
 // ORDERS TABLE
 db.exec(`
@@ -135,6 +144,7 @@ app.post("/login", (req, res) => {
         name: user.name
     });
 });
+
 // USER LOGOUT
 app.post("/logout", (req, res) => {
     req.session.destroy((error) => {
@@ -152,7 +162,6 @@ app.post("/logout", (req, res) => {
     });
 });
 
-
 // PLACE CUSTOMER ORDER
 app.post("/orders", (req, res) => {
     if (!req.session.userId) {
@@ -169,7 +178,6 @@ app.post("/orders", (req, res) => {
         });
     }
 
-    // GET PRODUCTS FROM DATABASE
     const products = db.prepare(
         "SELECT name, price FROM products"
     ).all();
@@ -180,7 +188,6 @@ app.post("/orders", (req, res) => {
         prices[product.name] = product.price;
     });
 
-    // VALIDATE PRODUCTS AND QUANTITIES
     const validItems = items.map(item => {
         if (!item || !prices[item.name]) {
             return null;
@@ -205,12 +212,10 @@ app.post("/orders", (req, res) => {
         });
     }
 
-    // CALCULATE TOTAL
     const total = validItems.reduce(
         (sum, item) => sum + (item.price * item.quantity), 0
     );
 
-    // SAVE ORDER
     const saveOrder = db.prepare(
         "INSERT INTO orders (user_id, items, total) VALUES (?, ?, ?)"
     );
@@ -242,10 +247,28 @@ app.get("/my-orders", (req, res) => {
     res.json(orders);
 });
 
-// HOME ROUTE
+// HOME ROUTE - LOGIN FIRST
 app.get("/", (req, res) => {
-    res.send("ZENO server is running!");
+    if (req.session.userId) {
+        return res.redirect("/index.html");
+    }
+
+    res.redirect("/login.html");
 });
+
+// PROTECT SHOPPING HOMEPAGE
+app.use((req, res, next) => {
+    if (req.path === "/index.html" && !req.session.userId) {
+        return res.redirect("/login.html");
+    }
+
+    next();
+});
+
+// SERVE WEBSITE FILES
+app.use(express.static(__dirname, {
+    index: false
+}));
 
 // START SERVER
 const PORT = process.env.PORT || 3000;

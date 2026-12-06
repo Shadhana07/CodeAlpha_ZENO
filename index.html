@@ -21,6 +21,7 @@
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
             <a href="my-orders.html">My Orders</a>
+            <a href="#" onclick="logout(); return false;">Logout</a>
         </nav>
 
         <div class="header-icons">
@@ -79,11 +80,11 @@
 
         <div class="product-container">
 
-            <!-- T-SHIRT -->
+            <!-- PRODUCT 1: T-SHIRT -->
             <div class="product-card">
 
                 <a href="product-details.html?product=tshirt">
-                    <img src="images/zeno-tshirt.png" alt="Blue Stylish T-Shirt">
+                    <img src="images/zeno-tshirt.png" alt="Stylish T-Shirt">
                 </a>
 
                 <h3>
@@ -101,11 +102,11 @@
             </div>
 
 
-            <!-- WATCH -->
+            <!-- PRODUCT 2: WATCH -->
             <div class="product-card">
 
                 <a href="product-details.html?product=watch">
-                    <img src="images/zeno-watch.png" alt="Black Classic Watch">
+                    <img src="images/zeno-watch.png" alt="Classic Watch">
                 </a>
 
                 <h3>
@@ -123,11 +124,11 @@
             </div>
 
 
-            <!-- SHOES -->
+            <!-- PRODUCT 3: SHOES -->
             <div class="product-card">
 
                 <a href="product-details.html?product=shoes">
-                    <img src="images/zeno-shoes.png" alt="White Casual Sneakers">
+                    <img src="images/zeno-shoes.png" alt="Casual Shoes">
                 </a>
 
                 <h3>
@@ -136,9 +137,119 @@
                     </a>
                 </h3>
 
-                <p>₹1,499</p>
+                <p>₹1499</p>
 
                 <button onclick="addToCart('Casual Shoes', 1499)">
+                    <span class="cart-symbol">🛒</span> Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 4: WIRELESS EARBUDS -->
+            <div class="product-card">
+
+                <a href="product-details.html?product=earbuds">
+                    <img src="images/zeno-earbuds.png" alt="Wireless Earbuds">
+                </a>
+
+                <h3>
+                    <a href="product-details.html?product=earbuds">
+                        Wireless Earbuds
+                    </a>
+                </h3>
+
+                <p>₹1499</p>
+
+                <button onclick="addToCart('Wireless Earbuds', 1499)">
+                    <span class="cart-symbol">🛒</span> Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 5: SMART TRAVEL TUMBLER -->
+            <div class="product-card">
+
+                <a href="product-details.html?product=tumbler">
+                    <img src="images/zeno-tumbler.png" alt="Black Travel Tumbler">
+                </a>
+
+                <h3>
+                    <a href="product-details.html?product=tumbler">
+                        Smart Travel Tumbler
+                    </a>
+                </h3>
+
+                <p>₹999</p>
+
+                <button onclick="addToCart('Smart Travel Tumbler', 999)">
+                    <span class="cart-symbol">🛒</span> Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 6: LED DESK LAMP -->
+            <div class="product-card">
+
+                <a href="product-details.html?product=lamp">
+                    <img src="images/zeno-lamp.png" alt="LED Desk Lamp">
+                </a>
+
+                <h3>
+                    <a href="product-details.html?product=lamp">
+                        LED Desk Lamp
+                    </a>
+                </h3>
+
+                <p>₹899</p>
+
+                <button onclick="addToCart('LED Desk Lamp', 899)">
+                    <span class="cart-symbol">🛒</span> Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 7: PERFUME GIFT SET -->
+            <div class="product-card">
+
+                <a href="product-details.html?product=perfume">
+                    <img src="images/zeno-perfume.png" alt="Perfume Gift Set">
+                </a>
+
+                <h3>
+                    <a href="product-details.html?product=perfume">
+                        Perfume Gift Set
+                    </a>
+                </h3>
+
+                <p>₹1299</p>
+
+                <button onclick="addToCart('Perfume Gift Set', 1299)">
+                    <span class="cart-symbol">🛒</span> Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 8: BLUETOOTH SPEAKER -->
+            <div class="product-card">
+
+                <a href="product-details.html?product=speaker">
+                    <img src="images/zeno-speaker.png" alt="Bluetooth Speaker">
+                </a>
+
+                <h3>
+                    <a href="product-details.html?product=speaker">
+                        Bluetooth Speaker
+                    </a>
+                </h3>
+
+                <p>₹1799</p>
+
+                <button onclick="addToCart('Bluetooth Speaker', 1799)">
                     <span class="cart-symbol">🛒</span> Add to Cart
                 </button>
 
@@ -150,36 +261,22 @@
 
 
     <!-- ABOUT SECTION -->
-    <section class="about-section" id="about">
-
+    <section id="about" class="about-section">
         <h2>About ZENO</h2>
-
-        <p>
-            ZENO is an online shopping experience focused on making
-            everyday shopping simple and convenient. Explore our
-            selection of clothing, accessories, and footwear, all
-            in one place.
-        </p>
-
+        <p>Shop Smart. Live Better. Discover quality products at great prices.</p>
     </section>
 
 
     <!-- CONTACT SECTION -->
-    <section class="contact-section" id="contact">
-
+    <section id="contact" class="contact-section">
         <h2>Contact Us</h2>
-
-        <p>
-            Need help with a product or order? Please contact the
-            store's support team for assistance.
-        </p>
-
+        <p>Thank you for shopping with ZENO!</p>
     </section>
 
 
     <!-- FOOTER -->
     <footer>
-        <p>© 2026 ZENO. All rights reserved.</p>
+        <p>© 2026 ZENO. All Rights Reserved.</p>
     </footer>
 
 

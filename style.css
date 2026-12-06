@@ -1,4 +1,3 @@
-
 /* GENERAL */
 * {
     margin: 0;
@@ -552,6 +551,7 @@ footer {
 .product-details-info {
     flex: 1;
 }
+
 
 /* MOBILE VIEW */
 @media (max-width: 768px) {

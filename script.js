@@ -106,7 +106,6 @@ function showCart() {
     });
 
     cartTotal.textContent = total;
-
 }
 
 
@@ -188,6 +187,37 @@ async function checkout() {
 }
 
 
+// USER LOGOUT
+async function logout() {
+
+    const confirmLogout = confirm("Are you sure you want to logout?");
+
+    if (!confirmLogout) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/logout", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            window.location.href = "/login.html";
+        } else {
+            alert(result.message || "Logout failed.");
+        }
+
+    } catch (error) {
+
+        alert("Unable to logout. Please try again.");
+
+    }
+
+}
+
+
 // UPDATE BADGE WHEN PAGE LOADS
 updateCartBadge();
-
