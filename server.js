@@ -4,6 +4,7 @@ const bcrypt = require("bcryptjs");
 const session = require("express-session");
 
 const app = express();
+app.set("trust proxy", 1);
 const db = new Database("zeno.db");
 
 app.use(express.json());
